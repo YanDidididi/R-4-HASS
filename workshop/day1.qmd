@@ -255,6 +255,7 @@ speakers <- tibble::tibble(
 )
 
 speakers
+str(speakers)
 ```
 
 Four inspection functions you'll use constantly:
@@ -277,6 +278,8 @@ Start with Excel — common in humanities research:
 ```{r import-xlsx}
 testdat_xlsx <- readxl::read_excel(here::here("data", "testdat.xlsx"))
 dplyr::glimpse(testdat_xlsx)
+
+here::here()
 ```
 
 Two columns, `Variable1` and `Variable2`. Minimal data — this file exists to demonstrate the import mechanics.
@@ -330,6 +333,10 @@ writeLines("The dog chased the cat.",
            here::here("data", "samples", "doc2.txt"))
 writeLines("A mouse ran across the floor.",
            here::here("data", "samples", "doc3.txt"))
+writeLines("martin creat a new doc by copying his introduce",
+           here::here("data", "samples", "doc4.txt"))
+
+here::here("data", "samples", "doc4.txt")
 ```
 
 List the files:
@@ -354,6 +361,7 @@ corpus_texts <- corpus_files |>
 
 names(corpus_texts) <- basename(corpus_files)
 corpus_texts
+str(corpus_texts)
 ```
 
 `purrr::map_chr()` applies a function to each element of `corpus_files` and returns a character vector. The `~ paste(readLines(.x), collapse = " ")` part is a one-line anonymous function — `.x` is each file path in turn. `basename()` strips the folder path and keeps only the filename for naming.
@@ -378,15 +386,16 @@ Fill in the gaps to list and read every `.rda` file in your `data/` folder into 
 ```{r ex-3-2, eval=FALSE}
 # 1. List all .rda files in data/
 rda_files <- list.files(
-  here::here("___"),
-  pattern    = "\\.___$",
+  here::here("data"),
+  pattern    = "\\.rda$", #end with rda \\means it's true ., not . in regex
   full.names = TRUE
 )
 
 rda_files
 
 # 2. Read each file with readRDS and store in a list
-rda_contents <- purrr::map(rda_files, ___)
+rda_contents <- rad_files |>
+  purrr::map(rda_files, ___)
 
 # 3. Name each element after its source file (without the .rda extension)
 names(rda_contents) <- tools::file_path_sans_ext(basename(___))
@@ -444,22 +453,22 @@ Fill in the gaps to answer five questions about `pdat`.
 
 ```{r ex-3-1, eval=FALSE}
 # 1. How many rows and columns?
-dim(___)
+dim(dataname)
 
 # 2. What is the range of years covered?
-range(pdat$___)
+range(pdat$ name of column) #$ is in front of the column name, to access the row
 
 # 3. How many distinct values of GenreRedux are there, and what are they?
-levels(pdat$___)
+levels(pdat$GenreRedux)
 
 # 4. What is the mean preposition frequency across all texts?
-mean(pdat$___, na.rm = TRUE)
+mean(pdat$Preposition, na.rm = TRUE)
 
 # 5. Save a subset of just the 19th-century texts to output/pdat_19c.csv
 dir.create(here::here("output"), showWarnings = FALSE)
 
 pdat |>
-  dplyr::filter(___ > 1800) |>
+  dplyr::filter(Date > 1800) |> #找日期大于1800的
   readr::write_csv(here::here("output", "pdat_19c.csv"))
 ```
 
@@ -501,6 +510,7 @@ Keep only three columns:
 pdat |>
   dplyr::select(Date, GenreRedux, Prepositions) |>
   head()
+#select作用于column，filter作用于raw
 ```
 
 Both at once:
@@ -526,7 +536,7 @@ pdat |>
     )
   ) |>
   dplyr::select(Date, century, GenreRedux, Prepositions) |>
-  head()
+  head() 
 ```
 
 ### The group analysis pattern
